@@ -1,0 +1,78 @@
+
+    (function() {
+      var preconnectOrigins = ["https://cdn.shopify.com"];
+      var scripts = ["/cdn/shopifycloud/checkout-web/assets/c1/polyfills.C7jITNoQ.js","/cdn/shopifycloud/checkout-web/assets/c1/app.1aw2nRNZ.js","/cdn/shopifycloud/checkout-web/assets/c1/esnext-vendor.yGPNmln2.js","/cdn/shopifycloud/checkout-web/assets/c1/context-browser.DabcCYbu.js","/cdn/shopifycloud/checkout-web/assets/c1/useShopPayExternalAppContext.A5qB6wpV.js","/cdn/shopifycloud/checkout-web/assets/c1/addresses-mailing-address.jtd6ydan.js","/cdn/shopifycloud/checkout-web/assets/c1/payment-methods-filterAvailableMethods.BzehpJr4.js","/cdn/shopifycloud/checkout-web/assets/c1/shop-pay-normalizeBuyerDetails.CREddr4I.js","/cdn/shopifycloud/checkout-web/assets/c1/graphql-UserPrivacySettingsSetMutation.C1o-GQam.js","/cdn/shopifycloud/checkout-web/assets/c1/utils-getCommonShopPayExternalTelemetryAttributes.BQPQR2YW.js","/cdn/shopifycloud/checkout-web/assets/c1/hooks-useUnauthenticatedErrorModal.Bi-P6Py6.js","/cdn/shopifycloud/checkout-web/assets/c1/extensions-rpc.KiyjSahn.js","/cdn/shopifycloud/checkout-web/assets/c1/graphql-PaymentSessionMutation.BkQJ89NH.js","/cdn/shopifycloud/checkout-web/assets/c1/hydrate.BjHmXq5V.js","/cdn/shopifycloud/checkout-web/assets/c1/utilities-browser.Cpqq2LWP.js","/cdn/shopifycloud/checkout-web/assets/c1/locale-en.94bf9-WI.js","/cdn/shopifycloud/checkout-web/assets/c1/OnePage.Fq2Ouz4t.js","/cdn/shopifycloud/checkout-web/assets/c1/hooks-useWalletsTimeout.kCVCaKVd.js","/cdn/shopifycloud/checkout-web/assets/c1/MarketsProDisclaimer.CepAwM9q.js","/cdn/shopifycloud/checkout-web/assets/c1/remember-me-hooks.Nf4Xdw9B.js","/cdn/shopifycloud/checkout-web/assets/c1/ShopLogo.DpVZo0cG.js","/cdn/shopifycloud/checkout-web/assets/c1/hooks-useHasOrdersFromMultipleShops.DfmdqiFF.js","/cdn/shopifycloud/checkout-web/assets/c1/components-DeliveryTransition.BOGO_kzs.js","/cdn/shopifycloud/checkout-web/assets/c1/ChangeCompanyLocationLink.2VrqWIoD.js","/cdn/shopifycloud/checkout-web/assets/c1/hooks-useStableHostMethodsReferences.DP-ltGLM.js","/cdn/shopifycloud/checkout-web/assets/c1/hooks-useSandboxTelemetry.CcaSbCnG.js","/cdn/shopifycloud/checkout-web/assets/c1/BillingAddressForm.dOC2fTBc.js","/cdn/shopifycloud/checkout-web/assets/c1/PhoneField.BZBKUBNf.js","/cdn/shopifycloud/checkout-web/assets/c1/hooks-useCanChangeCompanyLocation.C5FML43b.js","/cdn/shopifycloud/checkout-web/assets/c1/EmptyState.Cs-Ltu_7.js","/cdn/shopifycloud/checkout-web/assets/c1/Choice.DpoDj7Ze.js","/cdn/shopifycloud/checkout-web/assets/c1/Checkbox.a3WqTf2a.js","/cdn/shopifycloud/checkout-web/assets/c1/hooks-usePostPurchase.BK7aYqgn.js","/cdn/shopifycloud/checkout-web/assets/c1/hooks-useForceShopPayUrl.B-2AKUji.js","/cdn/shopifycloud/checkout-web/assets/c1/ButtonWithRegisterWebPixel.CMCNva1G.js","/cdn/shopifycloud/checkout-web/assets/c1/OffsitePaymentFailed.B2KmhYzD.js","/cdn/shopifycloud/checkout-web/assets/c1/ShopPayLogo.Br_5Vmns.js","/cdn/shopifycloud/checkout-web/assets/c1/AutocompleteField-hooks.Bwm3P3FH.js","/cdn/shopifycloud/checkout-web/assets/c1/PendingShipping.09tNigg_.js","/cdn/shopifycloud/checkout-web/assets/c1/ImpressionEventCapture.DaMEN1q6.js","/cdn/shopifycloud/checkout-web/assets/c1/StoreCreditRedemption-StoreCreditRedemptionErrorBanner.Bf4cqpEd.js","/cdn/shopifycloud/checkout-web/assets/c1/PaymentIcon.JRdrb3xC.js","/cdn/shopifycloud/checkout-web/assets/c1/shop-cash-context.C4Ef3n1F.js","/cdn/shopifycloud/checkout-web/assets/c1/hooks-useGeneralPaymentErrorMessage.CZFK6x0y.js","/cdn/shopifycloud/checkout-web/assets/c1/PaymentLine.C8K9XaN3.js","/cdn/shopifycloud/checkout-web/assets/c1/useShopPayButtonClassName.kwDRvm43.js","/cdn/shopifycloud/checkout-web/assets/c1/hooks-useShopPayProgressIntercepts.DJ6wj4UO.js","/cdn/shopifycloud/checkout-web/assets/c1/hooks-useShowShopPayOptin.yV7lq0h2.js","/cdn/shopifycloud/checkout-web/assets/c1/hooks-useUpdateCheckoutAddress.C1X_afi1.js","/cdn/shopifycloud/checkout-web/assets/c1/Section.Dqvo8BBk.js","/cdn/shopifycloud/checkout-web/assets/c1/useShopPaySessionTokenStorage.ByJW8wet.js","/cdn/shopifycloud/checkout-web/assets/c1/hooks-useOnePageFormSubmit.XEuWEjGU.js","/cdn/shopifycloud/checkout-web/assets/c1/PaymentButtons.BjY9kfjB.js","/cdn/shopifycloud/checkout-web/assets/c1/useShopPayCheckoutGqlVersion.BzRLWOax.js","/cdn/shopifycloud/checkout-web/assets/c1/shop-cash-monorail.qjqy4dja.js","/cdn/shopifycloud/checkout-web/assets/c1/hooks-useAvailableShopPromotionDiscount.DmF_8qOH.js","/cdn/shopifycloud/checkout-web/assets/c1/BillingAddressSelector.QKRqAlG0.js","/cdn/shopifycloud/checkout-web/assets/c1/PaymentErrorBanner.fvkFfFuW.js","/cdn/shopifycloud/checkout-web/assets/c1/Switch.CgFUbf3L.js","/cdn/shopifycloud/checkout-web/assets/c1/shipping-rates-progressiveShippingRatesLoading.Ds4PKb0f.js","/cdn/shopifycloud/checkout-web/assets/c1/ShipmentBreakdown.DNDFkXbi.js","/cdn/shopifycloud/checkout-web/assets/c1/MerchandiseModal.COnJ2ba3.js","/cdn/shopifycloud/checkout-web/assets/c1/extension-targets-shipping-options.gF__KAl1.js","/cdn/shopifycloud/checkout-web/assets/c1/EstimatedDeliveryContent.YNqqZGTg.js","/cdn/shopifycloud/checkout-web/assets/c1/ShippingMethodRateLabel.CEVVm0JJ.js","/cdn/shopifycloud/checkout-web/assets/c1/ShippingMethodSelector.SiNYkuPx.js","/cdn/shopifycloud/checkout-web/assets/c1/TextArea.CYoCFjIl.js","/cdn/shopifycloud/checkout-web/assets/c1/SubscriptionPriceBreakdown.CyRCQ3lq.js","/cdn/shopifycloud/checkout-web/assets/c1/hooks-usePaypalRowEffects.SrvFq_xq.js","/cdn/shopifycloud/checkout-web/assets/c1/Middot.DZaYBTTG.js","/cdn/shopifycloud/checkout-web/assets/c1/StockProblems-StockProblemsLineItemList.Cdk_Qa7L.js","/cdn/shopifycloud/checkout-web/assets/c1/utilities-publishMessage.CLe1aPHD.js"];
+      var styles = ["/cdn/shopifycloud/checkout-web/assets/c1/assets/app.DzgRLp2z.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/useShopPayExternalAppContext.PQOzdEj1.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/stopwatch.DD_s9MVo.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/OnePage.RWWzwUS2.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/DeliveryTransition.BbEi6fhy.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/StoreCreditRedemptionErrorBanner.DlkKDmBG.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/useShopPaySessionTokenStorage.CqVkJv9Z.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/useOnePageFormSubmit.RkI_m_c8.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/useShopPayCheckoutGqlVersion.D14orovx.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/useShopPayProgressIntercepts.CIy8uDiZ.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/Choice.HiYlaz_E.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/EmptyState.BEvzDDvy.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/ChangeCompanyLocationLink.uqpm88mq.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/Section.CU18S7Ap.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/PaymentLine.7870thps.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/Switch.Dq_6Ius6.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/PaymentIcon.CLVwzp6i.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/progressiveShippingRatesLoading.LcqrKXE1.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/useShopPayButtonClassName.BrcQzLuH.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/ShopLogo.87JMHPUK.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/BillingAddressForm.BdwN7V1K.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/PhoneField.DN6CUyst.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/Middot.D7Ujmshx.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/MerchandiseModal.D6OuIVjc.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/EstimatedDeliveryContent.CGkrPwWj.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/PaymentButtons.CuS5ve3d.css","/cdn/shopifycloud/checkout-web/assets/c1/assets/usePostPurchase.uv-X4L1-.css"];
+      var fontPreconnectUrls = [];
+      var fontPrefetchUrls = [];
+      var imgPrefetchUrls = ["https://cdn.shopify.com/s/files/1/1142/6020/files/Kavalri-Diamonds-_-Jewellery-Logo_BLK_-Website_2_x320.png?v=1658992002"];
+
+      function preconnect(url, callback) {
+        var link = document.createElement('link');
+        link.rel = 'dns-prefetch preconnect';
+        link.href = url;
+        link.crossOrigin = '';
+        link.onload = link.onerror = callback;
+        document.head.appendChild(link);
+      }
+
+      function preconnectAssets() {
+        var resources = preconnectOrigins.concat(fontPreconnectUrls);
+        var index = 0;
+        (function next() {
+          var res = resources[index++];
+          if (res) preconnect(res, next);
+        })();
+      }
+
+      function prefetch(url, as, callback) {
+        var link = document.createElement('link');
+        if (link.relList.supports('prefetch')) {
+          link.rel = 'prefetch';
+          link.fetchPriority = 'low';
+          link.as = as;
+          if (as === 'font') link.type = 'font/woff2';
+          link.href = url;
+          link.crossOrigin = '';
+          link.onload = link.onerror = callback;
+          document.head.appendChild(link);
+        } else {
+          var xhr = new XMLHttpRequest();
+          xhr.open('GET', url, true);
+          xhr.onloadend = callback;
+          xhr.send();
+        }
+      }
+
+      function prefetchAssets() {
+        var resources = [].concat(
+          scripts.map(function(url) { return [url, 'script']; }),
+          styles.map(function(url) { return [url, 'style']; }),
+          fontPrefetchUrls.map(function(url) { return [url, 'font']; }),
+          imgPrefetchUrls.map(function(url) { return [url, 'image']; })
+        );
+        var index = 0;
+        function run() {
+          var res = resources[index++];
+          if (res) prefetch(res[0], res[1], next);
+        }
+        var next = (self.requestIdleCallback || setTimeout).bind(self, run);
+        next();
+      }
+
+      function onLoaded() {
+        try {
+          if (parseFloat(navigator.connection.effectiveType) > 2 && !navigator.connection.saveData) {
+            preconnectAssets();
+            prefetchAssets();
+          }
+        } catch (e) {}
+      }
+
+      if (document.readyState === 'complete') {
+        onLoaded();
+      } else {
+        addEventListener('load', onLoaded);
+      }
+    })();
+  

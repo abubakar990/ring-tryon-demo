@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- saved from url=(0221)https://kavalri.com.au/web-pixels@0b92dcedw658847c9p94194e39m8bc44e9f/custom/web-pixel-109740268@1/sandbox/modern/collections/mens-virtual-try-on-rings/products/tantalum-and-platinum-stripe-with-black-diamond-wedding-ring -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <title>The Regent Tantalum, Platinum &amp; Black Diamond Ring – KAVALRI</title>
+    <script src="./pixel.js.download" async=""></script><script src="./s0b92dcedw658847c9p94194e39m8bc44e9fm.js.download"></script>
+
+    <script type="text/javascript">
+  (function(shopify) {shopify.extend('WebPixel::Render', function(api) {
+var analytics=api.analytics,browser=api.browser,init=api.init;
+!function(w,d){
+    if(!w.rdt){
+        var p=w.rdt=function(){
+        p.sendEvent ? p.sendEvent.apply(p,arguments) : p.callQueue.push(arguments)
+        };
+        p.callQueue=[];
+        var t=d.createElement("script");
+        t.src="https://www.redditstatic.com/ads/pixel.js",t.async=!0;
+        var s=d.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(t,s)
+    }
+}(window,document);
+
+rdt('init','a2_hdhtimhhzdg9', {
+    "optOut": false,
+    "useDecimalCurrencyValues":true
+});
+
+analytics.subscribe("page_viewed", (event) => {
+    rdt('track', 'PageVisit', {
+        conversionId: event.id
+    });
+});
+
+analytics.subscribe("product_viewed", (event) => {
+    rdt('track', 'ViewContent', {
+        conversionId: event.id,
+        products: {
+        id:  event.data.productVariant.sku,
+        category:  event.data.productVariant.product.type,
+        name:  event.data.productVariant.product.title
+        }
+    });
+});
+
+analytics.subscribe("product_added_to_cart", (event) => {
+    const cartLine = event.data.cartLine;
+    rdt('track', 'AddToCart', {
+        conversionId: event.id,
+        currency: cartLine.merchandise.price.currencyCode,
+        value: cartLine.cost.totalAmount.amount,
+        itemCount: cartLine.quantity,
+        products: {
+        id:  cartLine.merchandise.sku,
+        category:  cartLine.merchandise.product.type,
+        name:  cartLine.merchandise.product.title
+        }
+    });
+});
+
+analytics.subscribe("checkout_completed", (event) => {
+    const checkout = event.data.checkout;
+    rdt('track', 'Purchase', {
+        //customer match keys
+        email: checkout.email,
+        phoneNumber: checkout.phone,
+
+        //event metadata
+        currency: checkout.currencyCode,
+        value: checkout.totalPrice.amount,
+        itemCount: checkout.lineItems.reduce((total, item) => total + item.quantity, 0),
+        conversionId: checkout.order.id,
+        products: checkout.lineItems.map(item => ({
+        id: item.variant.sku,
+        category: item.variant.product.type,
+        name: item.title
+        }))
+    });
+});
+});})(self.webPixelsManager.createShopifyExtend('109740268', 'custom'));
+
+</script>
+
+  </head>
+  <body>
+
+</body></html>

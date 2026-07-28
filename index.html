@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0c0c0e">
+  <title>Virtual Ring Try-On</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="stage">
+    <!-- Hidden source video; frames are composited onto the canvas -->
+    <video id="video" playsinline autoplay muted></video>
+    <canvas id="output"></canvas>
+    <div id="vignette"></div>
+
+    <header id="brand">
+      <span class="brand-mark">&#9670;</span>
+      <span class="brand-name">Virtual Ring Try&#8209;On</span>
+    </header>
+
+    <span id="fps" class="fps">-- fps</span>
+
+    <!-- Full-screen message overlay (loading / errors) -->
+    <div id="overlay" class="overlay spinning">
+      <div class="spinner"></div>
+      <div id="overlay-text">Loading hand-tracking model&hellip;</div>
+    </div>
+  </div>
+
+  <div id="controls">
+    <span id="status" class="status waiting">Show your hand to the camera</span>
+
+    <div class="control-group">
+      <select id="ring-select" title="Choose ring">
+        <option value="stylized" selected>6010W stylized</option>
+        <option value="classic">Drawn gold ring</option>
+      </select>
+      <button id="switch-camera" class="btn" type="button">Flip camera</button>
+      <label class="toggle" title="Show hand landmarks">
+        <input type="checkbox" id="show-landmarks"> Landmarks
+      </label>
+    </div>
+  </div>
+
+  <!-- MediaPipe from CDN (pinned versions; locateFile in app.js must match) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3.1675466124/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
